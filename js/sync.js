@@ -2,9 +2,9 @@
 /* Sync between devices through Supabase (plain fetch, no library). Without values in config.js nothing here talks to the internet.
    The device always keeps its own full copy. A sync fetches the online copy, merges both, and stores the result online.
    app.js passes in: snapshot() -> data, merge(data) -> takes in data from another device, clear() -> empties this device, changed() -> redraws. */
-window.makeSync = ({snapshot, merge, clear, changed}) => {
+window.makeSync = ({prefix = 'jam-study-', snapshot, merge, clear, changed}) => {
   const C = window.JAM_SYNC || {}, url = String(C.url || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, ''), key = String(C.key || '').trim();
-  const A = 'jam-study-auth', O = 'jam-study-own';
+  const A = prefix + 'auth', O = prefix + 'own';
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, put = (k, v) => { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch (e) {} };
   let secret = /^sb_secret_/.test(key); try { secret ||= JSON.parse(atob(key.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).role === 'service_role'; } catch (e) {}
   const on = !!(url && key) && !secret;
@@ -24,7 +24,7 @@ window.makeSync = ({snapshot, merge, clear, changed}) => {
   const session = j => ({access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000, id: j.user.id, email: j.user.email});
 
   /* Two tabs must not use the same refresh token at the same time. */
-  const lock = f => navigator.locks ? navigator.locks.request('jam-study-auth', f) : f();
+  const lock = f => navigator.locks ? navigator.locks.request(A, f) : f();
   const token = (force = '') => lock(async () => {
     const s = get(A); if (!s) throw new Stop('Sync has stopped. Please sign in again.');
     if (s.access !== force && s.exp - Date.now() > 60000) return s;

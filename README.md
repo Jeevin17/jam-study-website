@@ -1,6 +1,6 @@
 # JAM Physics: lessons, formulas, practice
 
-A website to learn in any order: 107 lessons with derivations and moving figures, formula sheets, 1480 questions with solutions, a page for your mistakes, your progress and your history.
+A website to learn in any order: 107 lessons with derivations and moving figures, formula sheets, 1918 questions with solutions, the 12 real JAM papers 2015 to 2026 as full length mocks, a page for your mistakes, your progress and your history.
 
 ## Put it online for free
 
@@ -127,3 +127,7 @@ It needs Python and Node. It checks every formula, writes the files in `data/` a
 They are kept in your browser and stay there when you update the website. Without sync they are on no server, and another phone or another address starts empty. To move them without sync: **Settings and backup**, **Save my progress to a file**, and load that file on the other device. Clearing the browser data deletes them, so save a file every week.
 
 Do not upload the scanned slides of your teachers. They are not in this folder.
+
+## Question papers
+
+`content/papers/2015.txt` to `2026.txt` hold the 12 JAM papers in the present pattern, `old.txt` the short-answer questions of 2010 to 2014 (only for the question bank). The format is explained at the top of `tools/papers.py`; the official keys are in `keys.json`, the figures in `img/papers/`. For a new year, add a file and its key and run `python3 tools/build.py`: every question then goes to its topic and the paper appears under “Full length mock”. An answer that differs from the official key stops the build.
