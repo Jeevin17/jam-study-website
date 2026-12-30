@@ -1,133 +1,98 @@
-# JAM Physics: lessons, formulas, practice
+# JAM Physics
 
-A website to learn in any order: 107 lessons with derivations and moving figures, formula sheets, 1918 questions with solutions, the 12 real JAM papers 2015 to 2026 as full length mocks, a page for your mistakes, your progress and your history.
+Lessons, formulas and practice for IIT JAM Physics. Start wherever you like.
 
-## Put it online for free
+**Open it: <https://jeevin17.github.io/jam-study-website/>**
 
-Choose one way. All of them are free for a site like this. The files in the folder are the finished website, nothing has to be installed.
+Every formula comes with its derivation, one step at a time, and with a sentence or two on what it means. If you'd rather be told what to do each day, have a look at [JAM Plan](https://jeevin17.github.io/jam-plan-website/) ([repo](https://github.com/Jeevin17/jam-plan-website)). It has the same course with a study plan around it, and one account works on both.
 
-| Way | Account | Good for |
-|---|---|---|
-| 1. Netlify Drop | needed to keep it | fastest, no git |
-| 2. GitHub Pages, in the browser | yes | a lasting address, no git |
-| 3. GitHub Pages, with git | yes | easy updates later |
-| 4. Cloudflare Pages | yes | fast everywhere |
-| 5. Vercel Drop | needed to keep it | another way without git |
+## What's in it
 
-### 1. Netlify Drop (about 2 minutes)
+- 107 lessons with derivations, worked examples and figures you can play with
+- 1918 questions with solutions, 1062 of them from past exams (JAM, but also GATE, JEST, TIFR and others)
+- all 12 JAM papers from 2015 to 2026 as timed mocks
+- formula sheets where you can hide the formulas and test yourself
+- a page for your mistakes, your progress, and every answer you ever gave
+- works offline and on the phone once you've opened it
 
-1. Open <https://app.netlify.com/drop>.
-2. Drag the whole folder `jam-study-website` onto the page.
-3. You get an address at once. **Sign up and claim the site**, or it is deleted after a short time.
-4. In the site settings you can change the name, for example to `my-jam-study.netlify.app`.
+## Practice, tests and mocks
 
-To update: open the site in Netlify, then **Deploys**, and drag the new folder there.
+- **Practice:** one question at a time, with the solution straight after.
+- **Custom quiz:** your own mix of units and length.
+- **Chapter test:** one unit, or a single lesson. Past exam questions only.
+- **Weekly test:** whatever you worked on in the last seven days. Past exam questions only.
+- **Full length test:** 60 questions, 100 marks, 3 hours, with new random questions every time.
+- **Mock:** a real JAM paper from start to finish, in full screen, as on the day.
 
-### 2. GitHub Pages, in the browser
+## Run it yourself
 
-1. Make an account on <https://github.com>, then **New repository**. Name: `jam-study`. Choose **Public**. Create it.
-2. Click **uploading an existing file**.
-3. Open the folder `jam-study-website`, select **everything inside it** (not the folder itself) and drag it onto the page. It is about 77 files; GitHub takes up to 100 at a time.
-4. Click **Commit changes**.
-5. Open **Settings**, then **Pages**. Source: **Deploy from a branch**. Branch: **main**, folder **/ (root)**. **Save**.
-6. Wait one or two minutes. The address is `https://YOUR-NAME.github.io/jam-study/`.
-
-The file `.nojekyll` is hidden, so your file manager may not show it. The site also works without it.
-
-### 3. GitHub Pages, with git
-
-Make the empty public repository `jam-study` on GitHub first. Then:
+Download the repo and double-click `index.html`. Really, that's it. If you prefer a local address:
 
 ```
-cd ~/Documents/jam-study-website
-git init -b main
-git add .
-git commit -m "First version"
-git remote add origin https://github.com/YOUR-NAME/jam-study.git
-git push -u origin main
-```
-
-GitHub asks for a login. Your password does not work there: use a personal access token, or run `gh auth login` first if you have the GitHub program `gh`. Then do step 5 of way 2.
-
-To update later:
-
-```
-git add .
-git commit -m "Update"
-git push
-```
-
-### 4. Cloudflare Pages
-
-1. Make an account on <https://dash.cloudflare.com>.
-2. Open **Workers & Pages**, **Create application**, then the Pages way **Drag and drop your files**.
-3. Name it `jam-study` and drag the folder `jam-study-website` in. Deploy.
-4. The address is `https://jam-study.pages.dev`, or a similar one if the name is taken.
-
-### 5. Vercel Drop
-
-1. Open <https://vercel.com/drop> and drag the folder `jam-study-website` in.
-2. Sign in to keep the site. Without an account it runs out.
-
-Buttons on these websites change now and then. If one has another name, look for "Pages", "Deploy" or "Drag and drop".
-
-### If something does not work
-
-- **404 on GitHub:** wait two minutes. Then check that `index.html` is at the top of the repository and not inside a folder.
-- **Old version after an update:** close the page and open it twice. The first time loads the new files in the background.
-
-## On the phone
-
-Open the address once with internet. Android (Chrome): menu ⋮, **Install app** or **Add to Home screen**. iPhone (Safari): Share, **Add to Home Screen**. After that it also works without internet.
-
-## Only on this computer
-
-Double-click `index.html`. It needs no internet and no server. If you prefer a local address:
-
-```
-cd ~/Documents/jam-study-website
+git clone https://github.com/Jeevin17/jam-study-website.git
+cd jam-study-website
 python3 -m http.server 8002
 ```
 
-Then open <http://localhost:8002>. Always open it the same way: your answers belong to that address. The double-clicked file and `localhost:8002` count as two.
+Then open <http://localhost:8002>. Stick to one way of opening it, because the browser keeps your answers separately for each address.
+
+For your own copy online, fork the repo and switch on **Settings → Pages** for the `master` branch. On a phone, open the site and choose **Add to Home screen**.
 
 ## Sync between devices
 
-Optional. Everybody gets an account, and the progress is the same on phone and computer. The website stays where it is (for example GitHub Pages); only the progress is stored in a free Supabase project.
+Sign in with the same email on your phone and laptop, and your answers and test results follow you. Without an account everything stays in your browser.
 
-1. Make an account on <https://supabase.com> and create a **new project**. Keep the database password for yourself.
-2. Open **SQL Editor**, new query, paste everything from `tools/supabase.sql`, **Run**. It should say that it succeeded.
-3. Open **Authentication**, then the sign-in providers, then **Email**. Switch **Confirm email** off and save. (The free mail service of Supabase does not send to your friends, so they could never confirm.)
-4. Open **Connect** (or **Settings**, **API Keys**). Copy the **project URL** and the **publishable key** (`sb_publishable_…`) into `js/config.js`, between the quotes.
-5. Run `python3 tools/build.py`, then upload the website again.
-6. On the website: **Settings and backup**, type email and password, **Create account**. On your other devices: **Sign in**.
-7. When all friends have an account, switch off new sign-ups in the Authentication settings.
+<details>
+<summary>Setting it up from scratch</summary>
 
-**Never** put the secret key (`sb_secret_…` or `service_role`) or the database password into the website. The publishable key may be public: the rules in `supabase.sql` let each person reach only their own row.
+1. Create a free project on [Supabase](https://supabase.com).
+2. Open **SQL Editor**, paste in everything from `tools/supabase.sql` and run it.
+3. Under **Authentication → Email**, switch **Confirm email** off. The free mail service won't deliver to your friends, so they'd never get in.
+4. Copy the project URL and the publishable key (`sb_publishable_…`) into `js/config.js`.
+5. Run `python3 tools/build.py` and push.
+6. Create your account on the site under **Settings and backup**, then sign in with it on your other devices.
 
-- **You can see the progress and email addresses of your friends** in Supabase. Tell them.
-- **Forgotten password:** in the SQL Editor run this with their email and a new password, then let them change it in the settings:
+The publishable key is fine to have in public. Every person can only reach their own row. The secret key (`sb_secret_…` or `service_role`) and the database password must **never** end up in this repo.
+
+Good to know if you run this for friends:
+
+- You can see their email addresses and progress in Supabase, so tell them.
+- If somebody forgets their password, run this in the SQL Editor and let them change it afterwards:
   `update auth.users set encrypted_password = extensions.crypt('NEW-PASSWORD', extensions.gen_salt('bf')) where email = 'THEIR-EMAIL';`
-- **Paused project:** Supabase pauses a free project after about a week with little use. Open it in Supabase and restore it. Nothing is lost on the devices; they sync again afterwards.
+- Supabase pauses free projects after about a quiet week. Open the project and restore it. Nothing gets lost, the devices just sync again.
 
-## Change a lesson
+</details>
 
-The lessons are plain text in `content/` (`1a.txt` and `1b.txt` are unit 1, and so on). Edit the text, then run:
+## Changing a lesson
+
+The lessons are plain text files in `content/`: `1a.txt` and `1b.txt` are unit 1, and so on. A derivation looks like this:
+
+```
+## Mean free path [0]
+say The idea in plain words.
+- A step
+= \lambda=\frac1{\sqrt2\,\pi d^2n}
+!! 1/sqrt(2) ~ 0.707
+```
+
+The `!!` line is a number check that readers don't see. When you're done, run
 
 ```
 python3 tools/build.py
 ```
 
-A derivation starts with `## Title`. The line `say …` below it is the explanation in plain words, then come the steps (`- words`, `= maths`).
+You need Python and Node for that. The build complains if a formula has no derivation, if a number is off, or if the maths doesn't render. Run it after touching `css/` or `js/` as well, otherwise people keep the old version from their offline copy. Don't edit the lessons in `data/`, they get overwritten.
 
-It needs Python and Node. It checks every formula, writes the files in `data/` and gives the offline copy a new version. Run it after changes in `css/` or `js/` too. Do not edit the lessons in `data/` by hand: the next run replaces them.
+[JAM Plan](https://github.com/Jeevin17/jam-plan-website) uses the same lessons and questions. Its README has the commands that keep the two in step.
 
-## Your answers
+## Adding a question paper
 
-They are kept in your browser and stay there when you update the website. Without sync they are on no server, and another phone or another address starts empty. To move them without sync: **Settings and backup**, **Save my progress to a file**, and load that file on the other device. Clearing the browser data deletes them, so save a file every week.
+The papers are in `content/papers/`, one text file per year, with the official keys in `keys.json` and the figures in `img/papers/`. `old.txt` holds questions from 2010 to 2014, which only go into the question bank. The format is explained at the top of `tools/papers.py`.
 
-Do not upload the scanned slides of your teachers. They are not in this folder.
+Add the file and its key, run the build, and the paper shows up as a mock while its questions land in the right lessons. If one of your answers doesn't match the official key, the build stops and tells you.
 
-## Question papers
+## If something looks wrong
 
-`content/papers/2015.txt` to `2026.txt` hold the 12 JAM papers in the present pattern, `old.txt` the short-answer questions of 2010 to 2014 (only for the question bank). The format is explained at the top of `tools/papers.py`; the official keys are in `keys.json`, the figures in `img/papers/`. For a new year, add a file and its key and run `python3 tools/build.py`: every question then goes to its topic and the paper appears under “Full length mock”. An answer that differs from the official key stops the build.
+- **Still the old version?** Close the page and open it twice. The first visit fetches the new files in the background.
+- **Progress gone?** Without an account, your answers live in that one browser. Clearing the browser data deletes them, so either sign in or save a file now and then under **Settings and backup**.
+- **Something in a lesson is wrong or confusing?** Open an [issue](https://github.com/Jeevin17/jam-study-website/issues) and say which lesson.
